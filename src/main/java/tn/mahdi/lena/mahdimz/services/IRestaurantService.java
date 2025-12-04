@@ -11,4 +11,7 @@ public interface IRestaurantService {
     Restaurant updateRestaurant(Restaurant restaurant);
     Restaurant retrieveRestaurant(Long idRestaurant);
     void removeRestaurant(Long idRestaurant);
+
+    // Ajoute un restaurant et persiste les menus associés en initialisant leur prixTotal à 0
+    Restaurant ajoutRestaurantEtMenuAssocies(Restaurant restaurant);
 }

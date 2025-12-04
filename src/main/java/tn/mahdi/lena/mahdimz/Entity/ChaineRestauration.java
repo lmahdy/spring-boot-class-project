@@ -1,5 +1,6 @@
 package tn.mahdi.lena.mahdimz.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -18,6 +19,7 @@ public class ChaineRestauration {
     private LocalDate dateCreation;
 
     @OneToMany(mappedBy = "chaineRestauration", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<Restaurant> restaurants = new ArrayList<>();
 
     public ChaineRestauration() {}

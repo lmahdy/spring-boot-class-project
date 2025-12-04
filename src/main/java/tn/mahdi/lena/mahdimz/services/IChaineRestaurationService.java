@@ -11,4 +11,6 @@ public interface IChaineRestaurationService {
     ChaineRestauration updateChaine(ChaineRestauration chaineRestauration);
     ChaineRestauration retrieveChaine(Long idChaine);
     void removeChaine(Long idChaine);
+    // Advanced service: affect a restaurant to a chain by names
+    tn.mahdi.lena.mahdimz.Entity.Restaurant affecterRestaurantAChaineRestauration(String nomRestaurant, String libelleChaine);
 }

@@ -1,6 +1,8 @@
 package tn.mahdi.lena.mahdimz.services;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.mahdi.lena.mahdimz.Entity.Menu;
 import tn.mahdi.lena.mahdimz.Entity.Restaurant;
 import tn.mahdi.lena.mahdimz.repository.RestaurantRepository;
 
@@ -38,5 +40,21 @@ public class RestaurantService implements IRestaurantService {
     @Override
     public void removeRestaurant(Long idRestaurant) {
         restaurantRepository.deleteById(idRestaurant);
+    }
+
+    @Override
+    @Transactional
+    public Restaurant ajoutRestaurantEtMenuAssocies(Restaurant restaurant) {
+        if (restaurant == null) {
+            return null;
+        }
+
+        if (restaurant.getMenus() != null) {
+            for (Menu m : restaurant.getMenus()) {
+                m.setPrixTotal(0.0f);
+            }
+        }
+
+        return restaurantRepository.save(restaurant);
     }
 }

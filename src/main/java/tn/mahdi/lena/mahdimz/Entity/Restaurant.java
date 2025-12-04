@@ -1,5 +1,6 @@
 package tn.mahdi.lena.mahdimz.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +28,7 @@ public class Restaurant {
             joinColumns = @JoinColumn(name = "restaurant_id"),
             inverseJoinColumns = @JoinColumn(name = "menu_id")
     )
+    @JsonIgnore
     private List<Menu> menus = new ArrayList<>();
 
     public Restaurant() {}
